@@ -12,8 +12,6 @@
 :mode ("Dockerfile\\'" . dockerfile-mode)
 )
 
-(use-package docker-compose-mode)
-
 (use-package kubel :after vterm
     :commands (kubel)
     :config (kubel-vterm-setup)
