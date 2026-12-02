@@ -59,6 +59,20 @@
                          (mapconcat #'buffer-name gone ", ")))))
     (add-hook 'eglot-connect-hook #'my/eglot-exclude-deleted-file-buffers)
 
+    ;; After `eglot-reconnect' Flymake can keep overlays from the old
+    ;; server's diagnostics that no backend state tracks any more, so
+    ;; eglot's :clear report never removes them.  Turning `flymake-mode'
+    ;; off deletes every Flymake overlay in the buffer; turning it back
+    ;; on starts a fresh check against the new server.
+    (defun my/eglot-restart-flymake (server)
+        "Restart Flymake in SERVER's buffers to drop stale diagnostics."
+        (dolist (buf (eglot--managed-buffers server))
+            (with-current-buffer buf
+                (when flymake-mode
+                    (flymake-mode -1)
+                    (flymake-mode 1)))))
+    (add-hook 'eglot-connect-hook #'my/eglot-restart-flymake)
+
     ;; `init_process_emacs' clamps RLIMIT_NOFILE to FD_SETSIZE.  The Darwin
     ;; build sets FD_SETSIZE to 10000; Linux keeps the default.  The
     ;; kqueue file-notify backend spends one descriptor per watched
