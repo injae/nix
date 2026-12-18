@@ -36,7 +36,7 @@
             VCPKG_DISABLE_METRICS = 1;
             VCPKG_FORCE_SYSTEM_BINARIES = 1;
           }
-          // lib.optionalAttrs pkgs.stdenv.isLinux {
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           };
           shellHook = '''';
         };

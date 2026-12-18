@@ -33,7 +33,7 @@
 
         export JAVA_HOME=${pkgs.jdk.home}
       ''
-      + (if pkgs.stdenv.isDarwin then ''eval "$(/opt/homebrew/bin/brew shellenv)"'' else "");
+      + (if pkgs.stdenv.hostPlatform.isDarwin then ''eval "$(/opt/homebrew/bin/brew shellenv)"'' else "");
     };
   };
 }

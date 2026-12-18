@@ -32,7 +32,7 @@
             UV_PYTHON_DOWNLOADS = "never";
             UV_PYTHON = python.interpreter;
           }
-          // lib.optionalAttrs pkgs.stdenv.isLinux {
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
             LD_LIBRARY_PATH = lib.makeLibraryPath pkgs.pythonManylinuxPackages.manylinux1;
           };
           shellHook = ''

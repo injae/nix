@@ -20,7 +20,7 @@ let
 
   # darwin: NS (Cocoa) build — emacs-plus patches target the NS build
   # linux: pgtk build (Wayland-native)
-  emacsBase = if pkgs.stdenv.isDarwin then pkgs.emacs-unstable else pkgs.emacs-unstable-pgtk;
+  emacsBase = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.emacs-unstable else pkgs.emacs-unstable-pgtk;
 
 in
 {
@@ -43,11 +43,11 @@ in
           # Keep the select bitmap and Darwin's select(2) behavior in sync.
           NIX_CFLAGS_COMPILE =
             (old.NIX_CFLAGS_COMPILE or "")
-            + lib.optionalString pkgs.stdenv.isDarwin " -DFD_SETSIZE=10000 -DDARWIN_UNLIMITED_SELECT";
+            + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin " -DFD_SETSIZE=10000 -DDARWIN_UNLIMITED_SELECT";
           patches =
             (old.patches or [ ])
             ++ (
-              if pkgs.stdenv.isDarwin then
+              if pkgs.stdenv.hostPlatform.isDarwin then
                 [
                   fix-window-role
                   rounded-undecorated-frame-patch

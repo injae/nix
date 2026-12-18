@@ -42,7 +42,7 @@ in
         automatic = true;
         options = "--delete-older-than 1w";
       }
-      // lib.optionalAttrs pkgs.stdenv.isDarwin {
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         interval = {
           Hour = 13;
           Minute = 0;
@@ -55,7 +55,7 @@ in
         system-features =
           [ ]
           ++ (
-            if pkgs.stdenv.isDarwin then
+            if pkgs.stdenv.hostPlatform.isDarwin then
               [
                 "apple-virt"
                 "nixos-test"
@@ -69,13 +69,13 @@ in
           "flakes"
         ];
         # I don't have an Intel mac.
-        extra-platforms = lib.mkIf pkgs.stdenv.isDarwin "aarch64-darwin x86_64-darwin";
+        extra-platforms = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "aarch64-darwin x86_64-darwin";
         # Nullify the registry for purity.
         flake-registry = builtins.toFile "empty-flake-registry.json" ''{"flakes":[],"version":2}'';
         trusted-users = [
           "root"
           (
-            if pkgs.stdenv.isDarwin then
+            if pkgs.stdenv.hostPlatform.isDarwin then
               flake.config.people.myself # "@admin"
             else
               "@wheel"
