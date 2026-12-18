@@ -5,10 +5,10 @@ hostname:
     uname -n
 
 switch +ARGS="":
-    nix run .#activate --option access-tokens "github.com=$(gh auth token)" --impure {{ARGS}}
+    NIX_CONFIG="access-tokens = github.com=$(gh auth token)" nix run .#activate --impure {{ARGS}}
 
 update:
-    nix run .#update --option access-tokens "github.com=$(gh auth token)"
+    NIX_CONFIG="access-tokens = github.com=$(gh auth token)" nix run .#update
 
 make-key:
     ssh-keygen
