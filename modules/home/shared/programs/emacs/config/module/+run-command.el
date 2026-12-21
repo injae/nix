@@ -2,7 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 
-(use-package run-command :after vterm
+(use-package run-command
     :preface
     (defun run-command-recipe ()
         (list
@@ -27,7 +27,7 @@
             )
         )
     :custom (run-command-selector #'run-command-selector-completing-read)
-            (run-command-default-runner #'run-command-runner-vterm)
+            (run-command-default-runner #'run-command-runner-compile)
             (run-command-recipes '(run-command-recipe))
     )
 

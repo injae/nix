@@ -12,9 +12,8 @@
 :mode ("Dockerfile\\'" . dockerfile-mode)
 )
 
-(use-package kubel :after vterm
+(use-package kubel
     :commands (kubel)
-    :config (kubel-vterm-setup)
     )
 (use-package kubel-evil :after (kubel evil))
 
