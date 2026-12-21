@@ -14,14 +14,21 @@ class GoLogic(LspLogic):
             params[initialization_options] = dmerge(
                 params.get(initialization_options, {}),
                 {
-                    "command": [
-                        "golangci-lint",
-                        "run",
-                        "--output.json.path",
-                        "stdout",
-                        "--show-stats=false",
-                        "--issues-exit-code=1",
-                    ],
+                    # rass >= 0.3.4 strips the "rass" key and sends each
+                    # overlay only to servers whose executable name matches,
+                    # so gopls no longer sees this golangci-lint option.
+                    "rass": {
+                        "golangci-lint": {
+                            "command": [
+                                "golangci-lint",
+                                "run",
+                                "--output.json.path",
+                                "stdout",
+                                "--show-stats=false",
+                                "--issues-exit-code=1",
+                            ],
+                        },
+                    },
                 },
             )
         return await super().on_client_request(method, params, servers)
