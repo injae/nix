@@ -6,6 +6,9 @@
 (use-package web-server :demand t)
 
 (use-package claude-code-ide :ensure nil :load-path "~/.emacs.d/lisp/claude-code-ide/"
+    ;; emacs-sync mod calls claude-code-ide-mcp-file-changed on every Claude
+    ;; edit, including sessions started outside claude-code-ide.
+    :demand t
     :general (leader "a" '(claude-code-ide-menu :wk "AI CLI Menu"))
     :custom
     (claude-code-ide-open-in-new-frame t)
