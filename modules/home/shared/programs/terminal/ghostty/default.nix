@@ -1,8 +1,8 @@
-{ config, ... }:
+{ ... }:
 {
   xdg.configFile = {
     "ghostty" = {
-      source = config.lib.file.mkOutOfStoreSymlink ./ghostty;
+      source = ./ghostty;
       recursive = true;
     };
   };
