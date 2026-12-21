@@ -150,7 +150,7 @@ Uses tree-sitter to find exact declaration bounds when available."
                        (decl (treesit-parent-until
                               node
                               (lambda (n)
-                                (when-let ((parent (treesit-node-parent n)))
+                                (when-let* ((parent (treesit-node-parent n)))
                                   (null (treesit-node-parent parent))))))
                        (start (if decl (treesit-node-start decl)
                                 (line-beginning-position)))

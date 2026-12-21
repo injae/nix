@@ -91,7 +91,7 @@ Falls back to a line window when tree-sitter is unavailable."
                        (treesit-parent-until
                         node
                         (lambda (n)
-                          (when-let ((p (treesit-node-parent n)))
+                          (when-let* ((p (treesit-node-parent n)))
                             (null (treesit-node-parent p))))
                         t)))
                (bnode (and node

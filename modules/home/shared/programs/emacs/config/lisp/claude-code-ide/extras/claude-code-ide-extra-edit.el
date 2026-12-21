@@ -124,7 +124,7 @@ pass."
                               (append (claude-code-ide-mcp--sg-args
                                        pattern path rewrite lang globs strictness)
                                       (list "-U")))))
-                (if-let ((failed (claude-code-ide-mcp--sg-failure applied)))
+                (if-let* ((failed (claude-code-ide-mcp--sg-failure applied)))
                     (format "ast-grep failed while writing:\n%s" failed)
                   (let ((reverted (claude-code-ide-mcp--sg-revert path)))
                     (concat out
