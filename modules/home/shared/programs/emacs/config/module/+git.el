@@ -2,7 +2,9 @@
 ;;; Commentary:
 ;;; Code:
 
-(use-package transient)
+;; Activate before later modules: claude-code-ide (+ai) requires transient
+;; outside the Elpaca queue and would otherwise load the built-in version.
+(use-package transient :ensure (:wait t))
 
 (use-package magit
     :after transient
