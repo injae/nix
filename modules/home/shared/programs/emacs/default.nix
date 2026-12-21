@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  flake,
+  ...
+}:
 let
   # Fix OS window role (needed for window managers like yabai)
 
@@ -28,6 +33,12 @@ in
     source = ./config;
     recursive = true;
   };
+
+  # elpaca falls back to emacs-build-time, which --disable-build-details
+  # leaves nil. The overlay commit date trails the Emacs source by days.
+  home.file.".emacs.d/elpaca-core-date.el".text = ''
+    (setq elpaca-core-date '(${builtins.substring 0 8 flake.inputs.emacs-overlay.lastModifiedDate}))
+  '';
 
   home.file.".config/rassumfrassum" = {
     source = ./rassumfrassum;
