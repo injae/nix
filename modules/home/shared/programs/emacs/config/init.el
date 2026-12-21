@@ -7,6 +7,10 @@
 ;; build details, so elpaca cannot find its release date by itself.
 (load (expand-file-name "elpaca-core-date" user-emacs-directory) t)
 
+;; Third-party packages emit compile warnings that cannot be fixed here;
+;; they stay in *Async-native-compile-log*.
+(setq native-comp-async-report-warnings-errors 'silent)
+
 
 ;; (elpaca-write-lock-file)
 ;;(setq elpaca-lock-file (expand-file-name "elpaca-lock.el" user-mutable-emacs-directory))
