@@ -25,6 +25,7 @@ _:
   # Browsers
   "google-chrome"
   "arc"
+  "search-browser"
 
   "alfred"
 
