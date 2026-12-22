@@ -9,9 +9,18 @@
     ;; emacs-sync mod calls claude-code-ide-mcp-file-changed on every Claude
     ;; edit, including sessions started outside claude-code-ide.
     :demand t
+    :preface
+    (defun +claude-code-ide-buffer-name (directory)
+        "Name the session buffer after the full path of DIRECTORY.
+The default uses only the last path component, so checkouts such as
+a/main and b/main would share one buffer."
+        (format "%s%s]*"
+                (claude-code-ide--backend-buffer-prefix)
+                (abbreviate-file-name (directory-file-name directory))))
     :general (leader "a" '(claude-code-ide-menu :wk "AI CLI Menu"))
     :custom
     (claude-code-ide-open-in-new-frame t)
+    (claude-code-ide-buffer-name-function #'+claude-code-ide-buffer-name)
     (claude-code-ide-enable-mcp-server t)
     ;; 고정 포트. emacs-mcp-bridge.py가 emacsclient 왕복 없이 바로 붙는다.
     ;; Emacs 인스턴스를 둘 이상 띄우면 두 번째는 이 포트를 못 잡는다.

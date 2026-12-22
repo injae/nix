@@ -32,6 +32,15 @@
 :hook (ghostel-mode . evil-ghostel-mode)
 )
 
+(use-package consult-ghostel :after (ghostel consult)
+:demand t
+:general (leader "tl" '(consult-ghostel         :wk "terminal list")
+                 "tp" '(consult-ghostel-project :wk "project terminals")
+                 "ts" '(consult-ghostel-status  :wk "terminals needing attention")
+                 "th" '(consult-ghostel-history :wk "terminal history"))
+:config (consult-ghostel-mode)
+)
+
 (defun +terminal--root ()
   "Return the project root, or `default-directory' outside a project."
   (or (and (fboundp 'projectile-project-root) (projectile-project-root))

@@ -10,5 +10,9 @@
     :custom (eglot-documentation-renderer 'markdown-ts-view-mode)
     )
 
+(use-package markdown-ts-appear
+    :hook (markdown-ts-mode . markdown-ts-appear-mode)
+    )
+
 (provide '+markdown)
 ;;; +markdown.el ends here

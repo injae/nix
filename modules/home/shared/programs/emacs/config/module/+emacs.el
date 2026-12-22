@@ -24,6 +24,8 @@
     (scroll-bar-mode -1)
     (setq scroll-step 1)
     (setq scroll-conservatively 10000)
+    (setq fast-but-imprecise-scrolling t)
+    (setq redisplay-skip-fontification-on-input t)
 
     (tool-bar-mode -1)
     (menu-bar-mode -1)
