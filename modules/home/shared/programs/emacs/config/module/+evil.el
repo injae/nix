@@ -48,6 +48,13 @@
             "hr"    '(:wk "Rust")
             "er"    '(restart-emacs :wk "Restart")
             "el"    '(reload-emacs :wk "Reload")
+            "eu"    '(:wk "Update Packages")
+            "euu"   '((lambda ()(interactive) (elpaca-update-menus)) :wk "Update menus")
+            "euf"   '(elpaca-fetch-all   :wk "Fetch all")
+            "eul"   '(elpaca-log-updates :wk "Log updates")
+            "eup"   '(elpaca-pull        :wk "Pull one")
+            "eua"   '(elpaca-pull-all    :wk "Pull all")
+            "eum"   '(elpaca-manager     :wk "Manager")
             "ot"    '(org-babel-tangle :wk "tangle config.org" )
             "fu"    '(browse-url :wk "Browse url")
             "ff"    '(find-file :wk "Find File")
@@ -68,6 +75,10 @@
     :custom (evil-collection-setup-minibuffer t)
     :config (evil-collection-init)
 )
+
+;; Evil's `gd' hides the diff key that `elpaca-log-mode' defines.
+(with-eval-after-load 'elpaca-log
+    (evil-define-key 'normal elpaca-log-mode-map "gd" #'elpaca-log-view-diff))
 
 (elpaca-wait)
 
