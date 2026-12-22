@@ -26,7 +26,7 @@
     )
 :config
     (global-set-key (kbd "<backtab>") 'un-indent-by-removing-4-spaces)
-    (electric-indent-mode nil)
+    (electric-indent-mode -1)
     (my-set-indent 4)
     (setq-default indent-tabs-mode nil)
 )
@@ -69,7 +69,6 @@
 
 (use-package super-save
     :config
-    (setq super-save-auto-save-when-idle t)
     (setq super-save-silent t)
     (super-save-mode +1)
     )

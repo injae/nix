@@ -86,7 +86,6 @@
     :if *is-mac*
     :config
     (setq dired-use-ls-dired t
-          insert-directory-program "/usr/local/bin/gls"
           dired-listing-switches "-aBhl --group-directories-first")
     )
 

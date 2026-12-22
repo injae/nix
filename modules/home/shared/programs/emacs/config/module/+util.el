@@ -107,7 +107,7 @@ All permutations equally likely."
         (keypression-fade-out-delay 1.0)
         (keypression-frame-justify 'keypression-right-fringe)
         (keypression-cast-command-name t)
-        (keypression-cast-coommand-name-format "%s  %s")
+        (keypression-cast-command-name-format "%s  %s")
         (keypression-frame-background-mode 'white)
         (keypression-combine-same-keystrokes t)
         (keypression-frames-maxnum 20)

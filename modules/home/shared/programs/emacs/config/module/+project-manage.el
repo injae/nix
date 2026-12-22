@@ -23,7 +23,6 @@
                                     :compile "bazel build"
                                     :test "bazel test"
                                     :run "bazel run")
-    (add-hook 'projectile-before-switch-project-hook (lambda () (exec-path-from-shell-initialize)))
     (projectile-mode)
 )
 

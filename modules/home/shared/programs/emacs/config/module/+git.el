@@ -10,7 +10,7 @@
     :after transient
     :commands magit-status
     :general (leader "gs" 'magit-status)
-    :config (setq vc-handled-backends nil)
+    :config (setq vc-handled-backends '(Git))
     ;; (setq auth-source '("~/.authinfo"))
 )
 

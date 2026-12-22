@@ -24,9 +24,11 @@
                 ;; ("C-<return>" . my/copilot-tab)
                 ;; ("<tab>" . my/copilot-tab)
                 ("C-<return>" . copilot-complete-or-accept)
-                ("<right>"    . copilot-complete-or-accept)
-                ("C-n" . copilot-next)
-                ("C-p" . copilot-previous)
+           ;; Active only while a suggestion is on screen.
+           :map copilot-completion-map
+                ("<right>"    . copilot-accept-completion)
+                ("C-n" . copilot-next-completion)
+                ("C-p" . copilot-previous-completion)
                 ("C-g" . copilot-clear-overlay)
               )
     :custom (copilot-max-char -1) ;; disable the max char limit

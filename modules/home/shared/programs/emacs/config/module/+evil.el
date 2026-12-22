@@ -59,8 +59,8 @@
             "wh"    '(shrink-window-horizontally :wk "Right size up")
             "wj"    '(enlarge-window :wk "Right size down")
             "wk"    '(shrink-window :wk "Bottom size up")
-            "wl"    '(enlarge-window-horizontally :wk "Bottom size down"))
-            "jp"    `(json-pretty :wk "Json Pretty")
+            "wl"    '(enlarge-window-horizontally :wk "Bottom size down")
+            "jp"    '(json-pretty :wk "Json Pretty"))
 )
 
 

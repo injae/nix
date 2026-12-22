@@ -22,7 +22,7 @@
           '("apheleia-npx" "oxfmt" "--stdin-filepath" filepath))
     (dolist (mode '(js-ts-mode jsx-ts-mode typescript-ts-mode tsx-ts-mode
                     json-ts-mode css-ts-mode toml-ts-mode yaml-ts-mode
-                    web-ts-mode vue-ts-mode markdown-mode))
+                    web-ts-mode vue-ts-mode markdown-mode markdown-ts-mode))
         (setf (alist-get mode apheleia-mode-alist) '(oxfmt)))
     (apheleia-global-mode +1)
     )

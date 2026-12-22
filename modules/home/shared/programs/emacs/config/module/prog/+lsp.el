@@ -17,7 +17,6 @@
                 'eldoc-documentation-compose-eagerly))
     (defun my/eglot-ensure ()
         (interactive)
-        (exec-path-from-shell-initialize)
         (eglot-ensure))
     :hook (eglot-managed-mode . my/eglot-eldoc)
     :custom (eglot-code-action-indications '(mode-line left-fringe margin))
