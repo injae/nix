@@ -69,7 +69,6 @@
                                                   "MANPATH"
                                                   "TMPDIR"
                                                   "KUBECONFIG"
-                                                  "LSP_USE_PLISTS"
                                                   "GOPRIVATE"
                                                   "RUST_BACKTRACE"
                                                   "MallocNanoZone"
@@ -112,7 +111,7 @@
     )
 
 
-(use-package editorconfig
+(use-package editorconfig :ensure nil
     :config (editorconfig-mode 1)
     )
 
@@ -149,7 +148,6 @@
              flycheck flyspell search
              multi-mode util
              run-command
-             third-party
              ai
              ))
     ;; programming 설정

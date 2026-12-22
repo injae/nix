@@ -23,8 +23,5 @@
                              )))))
 )
 
-(use-package flycheck-package :after flycheck
-    :config (flycheck-package-setup))
-
 (provide '+flycheck)
 ;;; +flycheck.el ends here

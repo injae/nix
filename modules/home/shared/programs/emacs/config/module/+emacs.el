@@ -9,11 +9,6 @@
 (defvar *is-wsl*     (eq (string-match "Linux.*microsoft.*WSL2.*Linux" (shell-command-to-string "uname -a")) 0))
 (defvar *is-unix*    (or *is-linux* (eq system-type 'usg-unix-v) (eq system-type 'berkeley-unix)))
 
-(use-package tool-bar-mode :ensure nil :no-require t
-    :config
-    (tool-bar-mode -1)
-)
-
 (use-package emacs :ensure nil
     :config
     (setq frame-resize-pixelwise t)
@@ -53,15 +48,11 @@
     (setq inhibit-startup-echo-area-message t)
     (setq inhibit-splash-screen t)
     (setq echo-keystrokes 0.5)
-    (setq global-hl-line-mode +1)
     (defalias 'yes-or-no-p 'y-or-n-p)
     (global-auto-revert-mode)
 
     (setq auto-save-default nil)
     
-    ;; Enable recursive minibuffers
-    (setq enable-recursive-minibuffers t)
-
     (setq completion-cycle-threshold 3)
 
     (setq tab-always-indent 'complete)
@@ -132,10 +123,6 @@
 ;(use-package esup)
 ;(use-package bug-hunter)
 
-(use-package explain-pause-mode
-    :ensure (:type git :host github :repo "lastquestion/explain-pause-mode")
-    ;:config (explain-pause-mode)
-)
 ;; (setq warning-minimum-level :error)
 
 (use-package gc-buffers

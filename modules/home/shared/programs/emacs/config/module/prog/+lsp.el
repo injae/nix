@@ -3,8 +3,6 @@
 ;;; Code:
 
 (use-package treemacs :disabled :config (setq treemacs-resize-icons 22))
-(use-package treemacs-evil :after (treemacs evil))
-(use-package treemacs-projectile :after (treemacs projectile))
 
 (use-package sideline-eglot :disabled
     :init (setq sideline-backends-right '(sideline-eglot))
@@ -130,36 +128,34 @@ SERVER, ID, GLOBS and REST are passed through to FN unchanged."
 
 (use-package lsp-key-map :no-require t :ensure nil :after eglot
 :preface
-    (defun lsp-key-mapper (lsp-func eglot-func)
-        (if (and (bound-and-true-p lsp-mode) (fboundp lsp-func))
-            (call-interactively lsp-func)
-            (if (and (eglot-managed-p) (fboundp eglot-func))
-                (call-interactively eglot-func)
-            (message "No LSP client available for code actions"))))
+    (defun lsp-key-mapper (eglot-func)
+        (if (and (eglot-managed-p) (fboundp eglot-func))
+            (call-interactively eglot-func)
+            (message "No LSP client available for code actions")))
 
     (defun lsp-key-map-code-action ()
         (interactive)
-        (lsp-key-mapper 'lsp-execute-code-action 'eglot-code-actions))
+        (lsp-key-mapper 'eglot-code-actions))
 
     (defun lsp-key-map-find-definition ()
         (interactive)
-        (lsp-key-mapper 'lsp-find-definition 'xref-find-definitions))
+        (lsp-key-mapper 'xref-find-definitions))
 
     (defun lsp-key-map-find-implementation ()
         (interactive)
-        (lsp-key-mapper 'lsp-find-implementation 'eglot-find-implementation))
+        (lsp-key-mapper 'eglot-find-implementation))
 
     (defun lsp-key-map-find-references ()
         (interactive)
-        (lsp-key-mapper 'lsp-find-references 'xref-find-references))
+        (lsp-key-mapper 'xref-find-references))
 
     (defun lsp-key-map-find-typeDefinition ()
         (interactive)
-        (lsp-key-mapper 'lsp-find-typeDefinition 'eglot-find-typeDefinition))
+        (lsp-key-mapper 'eglot-find-typeDefinition))
 
     (defun lsp-key-map-rename ()
         (interactive)
-        (lsp-key-mapper 'lsp-rename 'eglot-rename))
+        (lsp-key-mapper 'eglot-rename))
 
 :general (leader "hh" '(lsp-key-map-code-action         :wk "wizard")
                  "pp" '(xref-go-back                    :wk "lsp pop")

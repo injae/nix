@@ -57,11 +57,6 @@
     :config (ws-butler-global-mode)
     )
 
-(use-package goggles
-    :hook ((prog-mode text-mode) . goggles-mode)
-    :config (setq-default goggles-pulse t)
-    )
-
 (use-package outline-indent
     :commands outline-indent-minor-mode
     :custom (outline-indent-ellipsis " ▼")

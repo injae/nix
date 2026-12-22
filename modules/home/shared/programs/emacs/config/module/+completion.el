@@ -5,7 +5,7 @@
 
 ;(global-completion-preview-mode)
 
-(use-package which-key
+(use-package which-key :ensure nil
 :custom  (which-key-allow-evil-operators t)
          (which-key-show-operator-state-maps t)
  :config (which-key-mode)
@@ -232,7 +232,6 @@
     (corfu-scroll-margin 4)
     (corfu-quit-no-match t)
     (corfu-preselect-first t)
-    (corfu-prescient-mode 1)
     (corfu-cycle t)
     (corfu-preselect 'prompt)
     :hook ((corfu-mode    . corfu-history-mode)
@@ -259,15 +258,6 @@
              (completion-category-overrides '((file (styles . (partial-completion))))))
     )
 
-
-(use-package affe :after (consult orderless)
-    :preface
-    (defun affe-orderless-regexp-compiler (input _type _ignorecase)
-        (setq input (cdr (orderless-compile input)))
-        (cons input (apply-partially #'orderless--highlight input t)))
-    :config (setq affe-regexp-compiler #'affe-orderless-regexp-compiler)
-            (consult-customize affe-grep affe-find :preview-key 'any)
-    )
 
 
 ;; Add extensions

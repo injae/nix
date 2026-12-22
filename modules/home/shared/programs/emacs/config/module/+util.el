@@ -18,8 +18,6 @@
 :general (leader "fl" 'goto-last-change)
 )
 
-(use-package restart-emacs)
-
 (defun reload-emacs ()
     ;; reload emacs config 
     (interactive)
@@ -50,15 +48,6 @@
 (use-package hungry-delete :disabled
 ; 공백 지울때 한꺼번에 다지워짐
 :init (global-hungry-delete-mode)
-)
-
-(use-package face-picker :ensure nil :no-require t
-:preface
-(defun what-face (pos)
-     (interactive "d")
-     (let ((face (or (get-char-property (pos) 'read-face-name)
-                     (get-char-property (pos) 'face))))
-          (if face (message "Face: %s" face) (message "No face at %d" pos))))
 )
 
 ; text random

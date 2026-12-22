@@ -104,9 +104,5 @@ in
       lib.mkMerge [
         normal
       ];
-    envExtra = ''
-      # emacs lsp-mode
-      export LSP_USE_PLISTS=true
-    '';
   };
 }

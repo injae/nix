@@ -93,7 +93,5 @@
     :hook (prog-mode . emojify-mode)
 )
 
-(use-package textsize :ensure (:type git :host github :repo "WJCFerguson/textsize"))
-
 (provide '+font)
 ;;; +font.el ends here
