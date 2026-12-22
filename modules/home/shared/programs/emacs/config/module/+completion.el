@@ -245,12 +245,6 @@
     (global-corfu-mode)
 )
 
-(use-package kind-icon :after corfu
-    :custom ((kind-icon-blend-background t)
-             (kind-icon-default-face 'corfu-default))
-    :config (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter)
-    )
-
 ;; Completion
 (use-package orderless
     :custom ((completion-styles '(orderless basic))

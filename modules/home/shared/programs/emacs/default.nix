@@ -75,7 +75,6 @@ in
       )
     ]
     ++ (with pkgs; [
-      emacs-all-the-icons-fonts
       copilot-language-server
       glibtool
       rassumfrassum

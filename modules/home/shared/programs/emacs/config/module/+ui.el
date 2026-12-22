@@ -2,20 +2,22 @@
 ;;; Commentary:
 ;;; Code:
 
-(use-package all-the-icons)
-
-(use-package all-the-icons-nerd-fonts :ensure (:host github :repo "mohkale/all-the-icons-nerd-fonts")
-    :after all-the-icons
-    :config (all-the-icons-nerd-fonts-prefer)
-    )
-
-(use-package all-the-icons-ibuffer
-:after all-the-icons
-:hook (ibuffer-mode . all-the-icons-ibuffer-mode)
+(use-package nerd-icons
+    :ensure (:type git :host github :repo "rainstormstudio/nerd-icons.el"
+             :files (:defaults "data"))
 )
 
-(use-package all-the-icons-completion
-:hook (emacs-startup . all-the-icons-completion-mode)
+(use-package nerd-icons-ibuffer
+:after nerd-icons
+:hook (ibuffer-mode . nerd-icons-ibuffer-mode)
+)
+
+(use-package nerd-icons-completion
+:hook (emacs-startup . nerd-icons-completion-mode)
+)
+
+(use-package nerd-icons-corfu :after corfu
+:config (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter)
 )
 
 (use-package beacon
@@ -50,12 +52,6 @@
     (doom-themes-org-config)
     (doom-themes-treemacs-config)
 )
-
-(use-package nerd-icons
-    :ensure (:type git :host github :repo "rainstormstudio/nerd-icons.el"
-             :files (:defaults "data"))
-)
-
 
 (use-package doom-modeline :after nerd-icons
   :custom
@@ -161,7 +157,7 @@
           (nyan-start-animation)
 )
 
-(use-package neotree :after (projectile all-the-icons)
+(use-package neotree :after (projectile nerd-icons)
 :commands (neotree-toggle)
 :general (leader "n" #'neotree-toggle)
 :init
@@ -172,13 +168,13 @@
     (setq-default neo-window-width 30)
     (setq-default neo-dont-be-alone t)
     (setq neo-force-change-root t)
-    (setq neo-theme (if (display-graphic-p) 'icons 'arrow))
+    (setq neo-theme (if (display-graphic-p) 'nerd-icons 'arrow))
     (setq neo-show-hidden-files t)
 )
 
-(use-package all-the-icons-dired
-:after all-the-icons
-:init  (add-hook 'dired-mode-hook 'all-the-icons-dired-mode))
+(use-package nerd-icons-dired
+:after nerd-icons
+:hook (dired-mode . nerd-icons-dired-mode))
 
 (defun copy-file-name-to-clipboard ()
     "Copy the current buffer file name to the clipboard."
