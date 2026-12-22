@@ -45,8 +45,18 @@
 ;; emacs29 이상에서 아래 메세지 출력
 ;; Warning: setting attribute ‘:background’ of face ‘font-lock-comment-face’: nil value is invalid, use ‘unspecified’ instead.
 (use-package doom-themes
+:preface
+    ; 자동으로 Dark mode Light mode 변환
+    (defun set-system-dark-mode (appearance)
+        (mapc #'disable-theme custom-enabled-themes)
+        (load-theme (if (eq appearance 'dark) 'doom-vibrant 'doom-city-lights) t))
 :init (setq custom-safe-themes t)
-:config (load-theme   'doom-vibrant t)
+:config
+    (if *is-mac*
+        (progn
+            (add-hook 'ns-system-appearance-change-functions #'set-system-dark-mode)
+            (set-system-dark-mode ns-system-appearance))
+        (load-theme 'doom-vibrant t))
     (doom-themes-visual-bell-config)
     (doom-themes-neotree-config)
     (doom-themes-org-config)
@@ -105,20 +115,6 @@
   :config
     (modern-fringes-mode)
     (modern-fringes-invert-arrows)
-)
-
-; 자동으로 Dark mode Light mode 변환
-(use-package mac-dark-mode :no-require t :disabled
-  :if *is-mac*
-  :preface
-  (defun set-system-dark-mode ()
-      (interactive)
-      (if (string=
-            (shell-command-to-string "printf %s \"$( osascript -e \'tell application \"System Events\" to tell appearance preferences to return dark mode\' )\"") "true")
-          (load-theme 'doom-one t) ; dark-mode
-          (load-theme 'doom-city-lights t)) ; light-mode
-  )
-  :config (run-with-idle-timer 60 t (lambda () (set-system-dark-mode)))  ; 1분마다, repeat
 )
 
 (use-package hide-mode-line :after neotree

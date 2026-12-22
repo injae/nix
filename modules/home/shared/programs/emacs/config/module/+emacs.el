@@ -52,6 +52,7 @@
     (global-auto-revert-mode)
 
     (setq auto-save-default nil)
+    (save-place-mode 1)
     
     (setq completion-cycle-threshold 3)
 

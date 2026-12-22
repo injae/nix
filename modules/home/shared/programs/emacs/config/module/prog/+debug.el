@@ -3,15 +3,20 @@
 ;;; Code:
 
 ;; https://github.com/svaante/dape 
-(use-package dape :disabled
-    :hook
-    ((kill-emacs . dape-breakpoint-save)
-     (after-init . dape-breakpoint-load))
-    :init
+(use-package dape
+    :general (leader "dd" '(dape                   :wk "Start")
+                     "db" '(dape-breakpoint-toggle :wk "Breakpoint")
+                     "dc" '(dape-continue          :wk "Continue")
+                     "dn" '(dape-next              :wk "Next")
+                     "di" '(dape-step-in           :wk "Step in")
+                     "do" '(dape-step-out          :wk "Step out")
+                     "dq" '(dape-quit              :wk "Quit"))
     :config
     (setq dape-buffer-window-arrangement 'right)
-    (setq dape-cwd-fn 'projectile-project-root)
     (dape-breakpoint-global-mode)
+    ;; Hooked here, not with :hook, so Emacs does not load dape just to exit.
+    (dape-breakpoint-load)
+    (add-hook 'kill-emacs-hook #'dape-breakpoint-save)
     )
 
 
