@@ -49,7 +49,7 @@
     ; 자동으로 Dark mode Light mode 변환
     (defun set-system-dark-mode (appearance)
         (mapc #'disable-theme custom-enabled-themes)
-        (load-theme (if (eq appearance 'dark) 'doom-vibrant 'doom-city-lights) t))
+        (load-theme (if (eq appearance 'dark) 'doom-vibrant 'doom-vibrant) t))
 :init (setq custom-safe-themes t)
 :config
     (if *is-mac*
