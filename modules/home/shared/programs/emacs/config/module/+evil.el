@@ -170,6 +170,7 @@
 
 (use-package evil-escape :after evil
 :config (setq-default evil-escape-key-sequence "jk")
+        (evil-escape-mode 1)
 )
 
 (use-package evil-numbers

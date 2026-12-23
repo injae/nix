@@ -7,7 +7,7 @@
 :mode (("\\.cmake\\'"    . cmake-ts-mode)
        ("CMakeLists.txt" . cmake-ts-mode))
 :custom (cmake-tab-width 4)
-:hook (cmake-mode . my/eglot-ensure)
+:hook (cmake-ts-mode . my/eglot-ensure)
 )
 
 (use-package dotenv-mode

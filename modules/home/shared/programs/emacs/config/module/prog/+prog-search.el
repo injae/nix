@@ -3,7 +3,6 @@
 ;;; Code:
 
 (use-package dumb-jump
-:after  company
 :custom (dumb-jump-force-searcher 'rg)
         (dumb-jump-default-project "~/build")
 :general (leader "hd"  '(:wk "Definition Jump")
