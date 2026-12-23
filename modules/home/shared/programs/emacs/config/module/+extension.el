@@ -39,7 +39,7 @@
                                              :left-fringe 16
                                              :right-fringe 16)))
 
-(use-package elfeed
+(use-package elfeed :defer t
     :custom
     (elfeed-feeds '("https://sachachua.com/blog/category/emacs/feed/"
                     "http://feeds.feedburner.com/geeknews-feed"

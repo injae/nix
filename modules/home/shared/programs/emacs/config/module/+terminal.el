@@ -72,7 +72,7 @@ ARG is passed through to `shell-pop'."
            (lambda () (let ((ghostel-shell shell-pop-term-shell)) (ghostel)))))
 )
 
-(use-package powershell)
+(use-package powershell :defer t)
 
 (provide '+terminal)
 ;;; +terminal.el ends here

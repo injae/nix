@@ -20,7 +20,7 @@
 )
 
 ;; buffer log
-(use-package command-log-mode)
+(use-package command-log-mode :defer t)
 
 (use-package buffer-zoom :ensure nil
 :general (leader "tu" 'text-scale-increase
@@ -28,9 +28,9 @@
 )
 
 ;; buffer diff
-(use-package vdiff)
+(use-package vdiff :defer t)
 
-(use-package ztree)
+(use-package ztree :defer t)
 
 (provide '+buffer)
 ;;; +buffer.el ends here
