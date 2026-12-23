@@ -90,17 +90,16 @@
 
 (elpaca-wait)
 
-(use-package direnv :disabled
-    :after exec-path-from-shell
-    :config (direnv-mode)
-    )
-
 (use-package agenix :after exec-path-from-shell)
 
 (use-package envrc
     :after exec-path-from-shell
     :hook (agenix-pre-mode . envrc-mode)
-    :init (envrc-global-mode)
+    ;; Enable last: each global mode prepends itself to buffer hooks, so
+    ;; envrc must come after them to apply .envrc before eglot and friends
+    ;; look up executables. Modules load from elpaca's queue and some
+    ;; enable their modes on emacs-startup, hence depth 90 there.
+    :init (add-hook 'emacs-startup-hook #'envrc-global-mode 90)
     )
 
 (use-package no-littering
@@ -128,8 +127,6 @@
 (setq user-full-name "injae lee")
 (setq user-mail-address "8687lee@gmail.com")
 
-(elpaca-wait)
-
 (use-package module-util :ensure nil :after (dash f s)
     :init
     (setq-default user-nix-directory (getenv "NIX_CONFIG_DIR"))
@@ -145,7 +142,7 @@
              project-manage completion
              window buffer ui
              org terminal edit
-             flycheck flyspell search
+             spell search
              multi-mode util
              run-command
              ai
@@ -159,7 +156,7 @@
              ;;; language support
              just cpp lisp csharp
              rust python gleam
-             flutter web ruby
+             web ruby
              jvm  go  nix lua
              config-file docker
              yaml toml json

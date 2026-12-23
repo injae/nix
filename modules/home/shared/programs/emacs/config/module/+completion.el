@@ -2,9 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-
-;(global-completion-preview-mode)
-
 (use-package which-key :ensure nil
 :custom  (which-key-allow-evil-operators t)
          (which-key-show-operator-state-maps t)
@@ -230,7 +227,6 @@
     (corfu-count 14)
     (corfu-scroll-margin 4)
     (corfu-quit-no-match t)
-    (corfu-preselect-first t)
     (corfu-cycle t)
     (corfu-preselect 'prompt)
     :hook ((corfu-mode    . corfu-history-mode)
@@ -264,7 +260,6 @@
            ("C-c p k" . cape-keyword)
            ("C-c p s" . cape-symbol)
            ("C-c p a" . cape-abbrev)
-           ("C-c p i" . cape-ispell)
            ("C-c p l" . cape-line)
            ("C-c p w" . cape-dict)
            ("C-c p \\" . cape-tex)

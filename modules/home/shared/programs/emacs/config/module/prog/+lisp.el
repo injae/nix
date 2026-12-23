@@ -4,7 +4,6 @@
 
 (use-package emacs-lisp :no-require t :after general :ensure nil
     :general (leader "le" '(eval-print-last-sexp :wk "Elisp Evaluate"))
-    :hook (emacs-lisp-mode . (lambda () (setq format-all-formatters '(("Emacs Lisp")))))
     :custom (lisp-indent-offset 4)
     )
 

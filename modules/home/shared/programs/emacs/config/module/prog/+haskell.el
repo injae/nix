@@ -5,8 +5,9 @@
 
 (use-package haskell-mode :after exec-path-from-shell
 :mode ("\\.hs\\'"    . haskell-mode)
-:hook ((haskell-mode          . my/eglot-ensure)
-       (haskell-literate-mode . my/eglot-ensure))
+;; eglot off: haskell-language-server is not installed through Nix.
+;; :hook ((haskell-mode          . my/eglot-ensure)
+;;        (haskell-literate-mode . my/eglot-ensure))
 )
 
 (provide '+haskell)

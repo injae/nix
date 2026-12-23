@@ -8,7 +8,8 @@
 )
 
 (use-package kotlin-mode :after exec-path-from-shell
-:hook (kotlin-mode . my/eglot-ensure)
+;; eglot off: no Kotlin language server is installed through Nix.
+;; :hook (kotlin-mode . my/eglot-ensure)
 )
 
 

@@ -1,4 +1,4 @@
-;;; +flyspell.el --- Summery -*- lexical-binding: t; -*-
+;;; +spell.el --- Summery -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -18,7 +18,8 @@
     :general (leader "sf" '(jinx-correct :wk "Spell Correct")
                      "sk" '((lambda () (interactive) (jinx-languages "ko_KR")) :wk "Spell Dictionary Korean")
                      "se" '((lambda () (interactive) (jinx-languages "en_US")) :wk "Spell Dictionary English"))
-    :bind (:map jinx-mode-map ("C-;" . jinx-correct)))
+    ;; C-; stays with embark-dwim; jinx takes ispell-word's M-$.
+    :bind ([remap ispell-word] . jinx-correct))
 
-(provide '+flyspell)
-;;; +flyspell.el ends here
+(provide '+spell)
+;;; +spell.el ends here

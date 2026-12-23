@@ -2,12 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-(use-package treemacs :disabled :config (setq treemacs-resize-icons 22))
-
-(use-package sideline-eglot :disabled
-    :init (setq sideline-backends-right '(sideline-eglot))
-    )
-
 (use-package eglot :no-require t :ensure nil :after (exec-path-from-shell projectile)
     :preface
     (defun my/eglot-eldoc ()

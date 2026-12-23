@@ -86,8 +86,6 @@
     (doom-modeline-env-perl-executable "perl")
     (doom-modeline-env-rust-executable "rustc")
     (doom-modeline-github t)
-    (doom-modeline--flycheck-icon t)
-    (doom-modeline-current-window t)
     (doom-modeline-major-mode-color-icon t)
     ;; (doom-modeline-iconer-state-icon t)
     ;; (doom-modeline--battery-status t)
